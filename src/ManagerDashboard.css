@@ -1,0 +1,62 @@
+.manager-dashboard {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    background: url("./logo.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+  }
+  
+  .dashboard-title {
+    color: #ffffff; /* White to stand out against orange/blue/gray */
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Adds contrast */
+  }
+  
+  .requests-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark table background */
+    color: white;
+  }
+  
+  .requests-table th, .requests-table td {
+    padding: 10px;
+    border: 1px solid white;
+  }
+  
+  .no-requests {
+    color: #ffcc00; /* Bright yellow for visibility */
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px black;
+  }
+  @keyframes fadeBounce {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    50% {
+      opacity: 0.5;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .dashboard-title {
+    text-align: center;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: fadeBounce 1s ease-in-out; /* Applying animation */
+  }
+  
