@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+# 🎓 Academic Request Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack **University & Academic Request Management System** built with **React**, **Node.js/Express**, and **MySQL**. It streamlines the process of students submitting formal requests to university professors across departments and enables managers/administrators to review, approve, or reject requests in real time.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ✨ Key Features
 
-### `npm start`
+- **Student Authentication**: Secure user registration and login backed by `bcryptjs` password hashing and MySQL.
+- **Department & Professor Directory**: Filter professors dynamically by academic department (e.g., Computer Science, Electrical Engineering, Mechanical Engineering, Civil Engineering, Business Administration).
+- **Request Submission & Tracking**:
+  - Submit requests with a reason and student registration number.
+  - Track live request status (`pending`, `approved`, `rejected`) and view approved professor contact details.
+  - View complete personal request history (`/api/requests/history/:userId`).
+- **Manager Dashboard**: Dedicated `ManagerDashboard` interface for administrators to review incoming student requests and update their approval status.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🏗️ Project Structure
 
-### `npm test`
+```text
+Academic-Request-Management-System/
+├── public/                  # Static assets
+├── server/
+│   └── server.js            # Express REST API & MySQL database connection
+├── src/
+│   ├── App.js               # Main student portal (Auth, Request Form, Status & History)
+│   ├── Auth.js              # Authentication components
+│   ├── MainApp.js           # Application routing wrapper
+│   ├── ManagerDashboard.js  # Admin/Manager request approval dashboard
+│   └── *.css                # Component stylesheets
+└── package.json             # Project dependencies & scripts
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🛠️ Tech Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Frontend**: React 19, React Router DOM v7, Axios, Create React App
+- **Backend**: Node.js, Express 5, CORS, Bcryptjs
+- **Database**: MySQL (`mysql2`)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🚀 Getting Started
 
-### `npm run eject`
+### Prerequisites
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **Node.js** (v18+ recommended) & **npm**
+- **MySQL Server** running locally
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 1. Database Setup
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Create a MySQL database (e.g., `my_database`) with `users`, `professors`, and `requests` tables, and configure your connection credentials in `server/server.js`.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 2. Install Dependencies
 
-## Learn More
+```bash
+npm install
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 3. Run the Backend Server
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+node server/server.js
+```
 
-### Code Splitting
+The Express API will start on `http://localhost:3001`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 4. Run the Frontend App
 
-### Analyzing the Bundle Size
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The React application will open at `http://localhost:3000`.
